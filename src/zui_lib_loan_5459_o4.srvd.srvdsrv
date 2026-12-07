@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_LIB_LOAN_5459'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_LIB_LOAN_5459'
+  }
+}
+define service ZUI_LIB_LOAN_5459_O4 provider contracts odata_v4_ui {
+  expose ZC_LIB_LOAN_5459 as Loan;
+}

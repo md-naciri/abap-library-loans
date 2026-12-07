@@ -1,0 +1,51 @@
+managed implementation in class ZBP_R_LIB_BOOK_5459 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_LIB_BOOK_5459 alias Book
+persistent table ZLIB_BOOK_5459
+extensible
+draft table ZLIB_BOOK_5459_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   BookUUID,
+   LocalCreatedBy,
+   LocalCreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( numbering : managed )
+   BookUUID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZLIB_BOOK_5459 corresponding extensible
+  {
+    BookUUID = BOOK_UUID;
+    Title = TITLE;
+    Author = AUTHOR;
+    Isbn = ISBN;
+    Category = CATEGORY;
+    PublicationYear = PUBLICATION_YEAR;
+    Copies = COPIES;
+    LocalCreatedBy = LOCAL_CREATED_BY;
+    LocalCreatedAt = LOCAL_CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_LIB_BOOK_5459'
+@MappingRole: true
+define role ZC_LIB_BOOK_5459 {
+  grant select on ZC_LIB_BOOK_5459
+  where INHERITING CONDITIONS FROM ENTITY ZR_LIB_BOOK_5459 REPLACING { ROOT WITH _BaseEntity };
+}

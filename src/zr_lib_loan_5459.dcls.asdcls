@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_LIB_LOAN_5459'
+@MappingRole: true
+define role ZR_LIB_LOAN_5459 {
+  grant select on ZR_LIB_LOAN_5459
+  where TRUE;
+}
