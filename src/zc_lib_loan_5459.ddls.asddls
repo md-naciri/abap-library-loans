@@ -1,40 +1,44 @@
 @Metadata.allowExtensions: true
 @Metadata.ignorePropagatedAnnotations: true
-@Endusertext: {
-  Label: '###GENERATED Core Data Service Entity'
+@EndUserText: {
+  label: '###GENERATED Core Data Service Entity'
 }
 @AccessControl.authorizationCheck: #MANDATORY
 define root view entity ZC_LIB_LOAN_5459
-  provider contract TRANSACTIONAL_QUERY
+  provider contract transactional_query
   as projection on ZR_LIB_LOAN_5459
-  association [1..1] to ZR_LIB_LOAN_5459 as _BaseEntity on $projection.LOANUUID = _BaseEntity.LOANUUID
+  association [1..1] to ZR_LIB_LOAN_5459 as _BaseEntity on $projection.LoanUUID = _BaseEntity.LoanUUID
 {
   key LoanUUID,
-  BookUUID,
-  BorrowerName,
-  LoanDate,
-  DueDate,
-  ReturnDate,
-  Status,
-  @Semantics: {
-    User.Createdby: true
-  }
-  LocalCreatedBy,
-  @Semantics: {
-    Systemdatetime.Createdat: true
-  }
-  LocalCreatedAt,
-  @Semantics: {
-    User.Localinstancelastchangedby: true
-  }
-  LocalLastChangedBy,
-  @Semantics: {
-    Systemdatetime.Localinstancelastchangedat: true
-  }
-  LocalLastChangedAt,
-  @Semantics: {
-    Systemdatetime.Lastchangedat: true
-  }
-  LastChangedAt,
-  _BaseEntity
+      @ObjectModel.text.element: [ 'BookTitle' ]
+      @Consumption.valueHelpDefinition: [ { entity: { name:    'ZI_LIB_BOOK_VH_5459',
+                                                      element: 'BookUUID' } } ]
+      BookUUID,
+      _Book.Title as BookTitle,
+      BorrowerName,
+      LoanDate,
+      DueDate,
+      ReturnDate,
+      Status,
+      @Semantics: {
+        user.createdBy: true
+      }
+      LocalCreatedBy,
+      @Semantics: {
+        systemDateTime.createdAt: true
+      }
+      LocalCreatedAt,
+      @Semantics: {
+        user.localInstanceLastChangedBy: true
+      }
+      LocalLastChangedBy,
+      @Semantics: {
+        systemDateTime.localInstanceLastChangedAt: true
+      }
+      LocalLastChangedAt,
+      @Semantics: {
+        systemDateTime.lastChangedAt: true
+      }
+      LastChangedAt,
+      _BaseEntity
 }

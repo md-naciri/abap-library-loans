@@ -1,167 +1,66 @@
 @Metadata.layer: #CORE
-@UI.headerInfo.title.type: #STANDARD
-@UI.headerInfo.title.value: 'BookUUID'
-@UI.headerInfo.description.type: #STANDARD
-@UI.headerInfo.description.value: 'BookUUID'
+@UI.headerInfo: {
+  typeName: 'Book',
+  typeNamePlural: 'Books',
+  title:       { type: #STANDARD, value: 'Title' },
+  description: { type: #STANDARD, value: 'Author' }
+}
 annotate view ZC_LIB_BOOK_5459 with
 {
-  @UI.facet: [ {
-    label: 'General Information', 
-    id: 'GeneralInfo', 
-    purpose: #STANDARD, 
-    position: 10 , 
-    type: #IDENTIFICATION_REFERENCE
-  } ]
-  @EndUserText.label: 'BookUUID'
-  @UI.identification: [ {
-    position: 10 , 
-    label: 'BookUUID'
-  } ]
-  @UI.lineItem: [ {
-    position: 10 , 
-    label: 'BookUUID'
-  } ]
-  @UI.selectionField: [ {
-    position: 10 
-  } ]
+  @UI.facet: [ { id:       'BookDetails',
+                 purpose:  #STANDARD,
+                 type:     #IDENTIFICATION_REFERENCE,
+                 label:    'Book Details',
+                 position: 10 } ]
+
+  @UI.hidden: true
   BookUUID;
-  
+
   @EndUserText.label: 'Title'
-  @UI.identification: [ {
-    position: 20 , 
-    label: 'Title'
-  } ]
-  @UI.lineItem: [ {
-    position: 20 , 
-    label: 'Title'
-  } ]
-  @UI.selectionField: [ {
-    position: 20 
-  } ]
+  @UI.lineItem:       [ { position: 10, importance: #HIGH } ]
+  @UI.identification: [ { position: 10 } ]
+  @UI.selectionField: [ { position: 10 } ]
   Title;
-  
+
   @EndUserText.label: 'Author'
-  @UI.identification: [ {
-    position: 30 , 
-    label: 'Author'
-  } ]
-  @UI.lineItem: [ {
-    position: 30 , 
-    label: 'Author'
-  } ]
-  @UI.selectionField: [ {
-    position: 30 
-  } ]
+  @UI.lineItem:       [ { position: 20, importance: #HIGH } ]
+  @UI.identification: [ { position: 20 } ]
+  @UI.selectionField: [ { position: 20 } ]
   Author;
-  
-  @EndUserText.label: 'Isbn'
-  @UI.identification: [ {
-    position: 40 , 
-    label: 'Isbn'
-  } ]
-  @UI.lineItem: [ {
-    position: 40 , 
-    label: 'Isbn'
-  } ]
-  @UI.selectionField: [ {
-    position: 40 
-  } ]
+
+  @EndUserText.label: 'ISBN'
+  @UI.lineItem:       [ { position: 30 } ]
+  @UI.identification: [ { position: 30 } ]
   Isbn;
-  
+
   @EndUserText.label: 'Category'
-  @UI.identification: [ {
-    position: 50 , 
-    label: 'Category'
-  } ]
-  @UI.lineItem: [ {
-    position: 50 , 
-    label: 'Category'
-  } ]
-  @UI.selectionField: [ {
-    position: 50 
-  } ]
+  @UI.lineItem:       [ { position: 40 } ]
+  @UI.identification: [ { position: 40 } ]
+  @UI.selectionField: [ { position: 30 } ]
   Category;
-  
-  @EndUserText.label: 'PublicationYear'
-  @UI.identification: [ {
-    position: 60 , 
-    label: 'PublicationYear'
-  } ]
-  @UI.lineItem: [ {
-    position: 60 , 
-    label: 'PublicationYear'
-  } ]
-  @UI.selectionField: [ {
-    position: 60 
-  } ]
+
+  @EndUserText.label: 'Publication Year'
+  @UI.lineItem:       [ { position: 50 } ]
+  @UI.identification: [ { position: 50 } ]
   PublicationYear;
-  
+
   @EndUserText.label: 'Copies'
-  @UI.identification: [ {
-    position: 70 , 
-    label: 'Copies'
-  } ]
-  @UI.lineItem: [ {
-    position: 70 , 
-    label: 'Copies'
-  } ]
-  @UI.selectionField: [ {
-    position: 70 
-  } ]
+  @UI.lineItem:       [ { position: 60 } ]
+  @UI.identification: [ { position: 60 } ]
   Copies;
-  
-  @UI.identification: [ {
-    position: 80 
-  } ]
-  @UI.lineItem: [ {
-    position: 80 
-  } ]
-  @UI.selectionField: [ {
-    position: 80 
-  } ]
+
+  @UI.identification: [ { position: 70 } ]
   LocalCreatedBy;
-  
-  @UI.identification: [ {
-    position: 90 
-  } ]
-  @UI.lineItem: [ {
-    position: 90 
-  } ]
-  @UI.selectionField: [ {
-    position: 90 
-  } ]
+
+  @UI.identification: [ { position: 80 } ]
   LocalCreatedAt;
-  
-  @UI.identification: [ {
-    position: 100 
-  } ]
-  @UI.lineItem: [ {
-    position: 100 
-  } ]
-  @UI.selectionField: [ {
-    position: 100 
-  } ]
+
+  @UI.hidden: true
   LocalLastChangedBy;
-  
-  @UI.identification: [ {
-    position: 110 
-  } ]
-  @UI.lineItem: [ {
-    position: 110 
-  } ]
-  @UI.selectionField: [ {
-    position: 110 
-  } ]
+
+  @UI.hidden: true
   LocalLastChangedAt;
-  
-  @UI.identification: [ {
-    position: 120 
-  } ]
-  @UI.lineItem: [ {
-    position: 120 
-  } ]
-  @UI.selectionField: [ {
-    position: 120 
-  } ]
+
+  @UI.hidden: true
   LastChangedAt;
 }

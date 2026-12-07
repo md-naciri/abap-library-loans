@@ -3,23 +3,25 @@ strict ( 2 );
 with draft;
 extensible;
 define behavior for ZR_LIB_BOOK_5459 alias Book
-persistent table ZLIB_BOOK_5459
+persistent table zlib_book_5459
 extensible
-draft table ZLIB_BOOK_5459_D
+draft table zlib_book_5459_d
 etag master LocalLastChangedAt
 lock master total etag LastChangedAt
-authorization master( global )
+authorization master ( global )
 {
   field ( readonly )
-   BookUUID,
-   LocalCreatedBy,
-   LocalCreatedAt,
-   LocalLastChangedBy,
-   LocalLastChangedAt,
-   LastChangedAt;
+  BookUUID,
+  LocalCreatedBy,
+  LocalCreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( mandatory ) Title, Author, Copies;
 
   field ( numbering : managed )
-   BookUUID;
+  BookUUID;
 
 
   create;
@@ -32,20 +34,20 @@ authorization master( global )
   draft action Resume;
   draft determine action Prepare;
 
-  mapping for ZLIB_BOOK_5459 corresponding extensible
-  {
-    BookUUID = BOOK_UUID;
-    Title = TITLE;
-    Author = AUTHOR;
-    Isbn = ISBN;
-    Category = CATEGORY;
-    PublicationYear = PUBLICATION_YEAR;
-    Copies = COPIES;
-    LocalCreatedBy = LOCAL_CREATED_BY;
-    LocalCreatedAt = LOCAL_CREATED_AT;
-    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
-    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
-    LastChangedAt = LAST_CHANGED_AT;
-  }
+  mapping for zlib_book_5459 corresponding extensible
+    {
+      BookUUID           = BOOK_UUID;
+      Title              = TITLE;
+      Author             = AUTHOR;
+      Isbn               = ISBN;
+      Category           = CATEGORY;
+      PublicationYear    = PUBLICATION_YEAR;
+      Copies             = COPIES;
+      LocalCreatedBy     = LOCAL_CREATED_BY;
+      LocalCreatedAt     = LOCAL_CREATED_AT;
+      LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+      LastChangedAt      = LAST_CHANGED_AT;
+    }
 
 }
