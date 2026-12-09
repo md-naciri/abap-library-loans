@@ -49,6 +49,11 @@ annotate view ZC_LIB_BOOK_5459 with
   @UI.identification: [ { position: 60 } ]
   Copies;
 
+  @EndUserText.label: 'Available'
+  @UI.lineItem:       [ { position: 65, importance: #HIGH } ]
+  @UI.identification: [ { position: 65 } ]
+  AvailableCopies;
+
   @UI.identification: [ { position: 70 } ]
   LocalCreatedBy;
 

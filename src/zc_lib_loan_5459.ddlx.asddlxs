@@ -45,8 +45,6 @@ annotate view ZC_LIB_LOAN_5459 with
   ReturnDate;
 
   @EndUserText.label: 'Status'
-  @UI.lineItem:       [ { position: 60, importance: #HIGH } ]
-  @UI.identification: [ { position: 60 } ]
   @UI.selectionField: [ { position: 30 } ]
   Status;
 
@@ -64,4 +62,19 @@ annotate view ZC_LIB_LOAN_5459 with
 
   @UI.hidden: true
   LastChangedAt;
+
+  @EndUserText.label: 'Status'
+  @UI.lineItem:       [ { position: 60, importance: #HIGH } ]
+  @UI.identification: [ { position: 60 } ]
+  CurrentStatus;
+
+  @EndUserText.label: 'Days Late'
+  @UI.lineItem:       [ { position: 70 } ]
+  @UI.identification: [ { position: 70 } ]
+  DaysLate;
+
+  @EndUserText.label: 'Fine (MAD)'
+  @UI.lineItem:       [ { position: 80 } ]
+  @UI.identification: [ { position: 80 } ]
+  Fine;
 }
