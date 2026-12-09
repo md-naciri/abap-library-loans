@@ -1,0 +1,4 @@
+@EndUserText.label: 'Library activity log'
+define service ZUI_LIB_ACTIVITY_5459 {
+  expose ZC_LIB_ACTIVITY_5459 as Activity;
+}
