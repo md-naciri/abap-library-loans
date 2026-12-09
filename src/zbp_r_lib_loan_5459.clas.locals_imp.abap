@@ -10,7 +10,9 @@ CLASS lhc_zr_lib_loan_5459 DEFINITION INHERITING FROM cl_abap_behavior_handler.
       setStatusOnReturn FOR DETERMINE ON MODIFY
        keys FOR Loan~setStatusOnReturn,
       validateDates FOR VALIDATE ON SAVE
-       keys FOR Loan~validateDates.
+       keys FOR Loan~validateDates,
+      validateAvailability FOR VALIDATE ON SAVE
+       keys FOR Loan~validateAvailability.
 ENDCLASS.
 
 CLASS lhc_zr_lib_loan_5459 IMPLEMENTATION.
@@ -105,6 +107,57 @@ CLASS lhc_zr_lib_loan_5459 IMPLEMENTATION.
                                                            number   = '002'
                                                            severity = if_abap_behv_message=>severity-error )
                         %element-ReturnDate = if_abap_behv=>mk-on ) TO reported-loan.
+      ENDIF.
+
+    ENDLOOP.
+
+  ENDMETHOD.
+
+  METHOD validateAvailability.
+
+    READ ENTITIES OF zr_lib_loan_5459 IN LOCAL MODE
+      ENTITY Loan
+        FIELDS ( BookUUID Status )
+        WITH CORRESPONDING #( keys )
+      RESULT DATA(loans).
+
+    LOOP AT loans INTO DATA(loan).
+
+      APPEND VALUE #( %tky        = loan-%tky
+                      %state_area = 'VALIDATE_AVAILABILITY' ) TO reported-loan.
+
+      " A returned loan does not take a copy
+      IF loan-Status = 'RETURNED' OR loan-BookUUID IS INITIAL.
+        CONTINUE.
+      ENDIF.
+
+      " 1. Read the book: title and number of copies
+      SELECT SINGLE title, copies
+        FROM zlib_book_5459
+        WHERE book_uuid = @loan-BookUUID
+        INTO @DATA(book).
+      IF sy-subrc <> 0.
+        CONTINUE.
+      ENDIF.
+
+      " 2. Count the other loans of this book that are not returned
+      SELECT COUNT(*)
+        FROM zlib_loan_5459
+        WHERE book_uuid  =  @loan-BookUUID
+          AND loan_uuid  <> @loan-LoanUUID
+          AND status     <> 'RETURNED'
+        INTO @DATA(open_loans).
+
+      " 3. No copy left -> error
+      IF open_loans >= book-copies.
+        APPEND VALUE #( %tky = loan-%tky ) TO failed-loan.
+        APPEND VALUE #( %tky              = loan-%tky
+                        %state_area       = 'VALIDATE_AVAILABILITY'
+                        %msg              = new_message( id       = 'ZLIB_5459'
+                                                         number   = '003'
+                                                         severity = if_abap_behv_message=>severity-error
+                                                         v1       = book-title )
+                        %element-BookUUID = if_abap_behv=>mk-on ) TO reported-loan.
       ENDIF.
 
     ENDLOOP.

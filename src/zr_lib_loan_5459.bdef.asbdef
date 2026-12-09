@@ -32,6 +32,8 @@ authorization master ( global )
 
   validation validateDates on save { create; field LoanDate, DueDate, ReturnDate; }
 
+  validation validateAvailability on save { create; field BookUUID; }
+
   field ( numbering : managed )
   LoanUUID;
 
@@ -44,8 +46,9 @@ authorization master ( global )
   draft action Discard;
   draft action Edit;
   draft action Resume;
-  //  draft determine action Prepare;
-  draft determine action Prepare { validation validateDates; }
+//  draft determine action Prepare;
+//  draft determine action Prepare { validation validateDates; }
+  draft determine action Prepare { validation validateDates; validation validateAvailability; }
 
   mapping for zlib_loan_5459 corresponding extensible
     {
