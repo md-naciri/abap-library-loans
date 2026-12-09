@@ -8,7 +8,9 @@ CLASS lhc_zr_lib_loan_5459 DEFINITION INHERITING FROM cl_abap_behavior_handler.
       setDefaults FOR DETERMINE ON MODIFY
        keys FOR Loan~setDefaults,
       setStatusOnReturn FOR DETERMINE ON MODIFY
-       keys FOR Loan~setStatusOnReturn.
+       keys FOR Loan~setStatusOnReturn,
+      validateDates FOR VALIDATE ON SAVE
+       keys FOR Loan~validateDates.
 ENDCLASS.
 
 CLASS lhc_zr_lib_loan_5459 IMPLEMENTATION.
@@ -66,6 +68,46 @@ CLASS lhc_zr_lib_loan_5459 IMPLEMENTATION.
       ENTITY Loan
         UPDATE FIELDS ( Status )
         WITH CORRESPONDING #( loans ).
+
+  ENDMETHOD.
+
+  METHOD validateDates.
+
+    READ ENTITIES OF zr_lib_loan_5459 IN LOCAL MODE
+      ENTITY Loan
+        FIELDS ( LoanDate DueDate ReturnDate )
+        WITH CORRESPONDING #( keys )
+      RESULT DATA(loans).
+
+    LOOP AT loans INTO DATA(loan).
+
+      " Clear the old messages of this check
+      APPEND VALUE #( %tky        = loan-%tky
+                      %state_area = 'VALIDATE_DATES' ) TO reported-loan.
+
+      " Rule 1: due date after loan date
+      IF loan-DueDate < loan-LoanDate.
+        APPEND VALUE #( %tky = loan-%tky ) TO failed-loan.
+        APPEND VALUE #( %tky             = loan-%tky
+                        %state_area      = 'VALIDATE_DATES'
+                        %msg             = new_message( id       = 'ZLIB_5459'
+                                                        number   = '001'
+                                                        severity = if_abap_behv_message=>severity-error )
+                        %element-DueDate = if_abap_behv=>mk-on ) TO reported-loan.
+      ENDIF.
+
+      " Rule 2: return date not before loan date
+      IF loan-ReturnDate IS NOT INITIAL AND loan-ReturnDate < loan-LoanDate.
+        APPEND VALUE #( %tky = loan-%tky ) TO failed-loan.
+        APPEND VALUE #( %tky                = loan-%tky
+                        %state_area         = 'VALIDATE_DATES'
+                        %msg                = new_message( id       = 'ZLIB_5459'
+                                                           number   = '002'
+                                                           severity = if_abap_behv_message=>severity-error )
+                        %element-ReturnDate = if_abap_behv=>mk-on ) TO reported-loan.
+      ENDIF.
+
+    ENDLOOP.
 
   ENDMETHOD.
 
