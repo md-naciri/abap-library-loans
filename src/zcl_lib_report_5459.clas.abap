@@ -46,5 +46,22 @@ CLASS zcl_lib_report_5459 IMPLEMENTATION.
       out->write( |{ book-title }: { book-copies } copies, { open } out, { available } available| ).
     ENDLOOP.
 
+    " 4. Activity log: borrowings + returns in one list
+    SELECT borrower_name, loan_date AS event_date, 'BORROWED' AS event
+      FROM zlib_loan_5459
+      WHERE loan_date IS NOT INITIAL
+    UNION ALL
+    SELECT borrower_name, return_date AS event_date, 'RETURNED' AS event
+      FROM zlib_loan_5459
+      WHERE return_date IS NOT INITIAL
+    ORDER BY event_date DESCENDING
+    INTO TABLE @DATA(events).
+
+    out->write( |=== Activity log ===| ).
+
+    LOOP AT events INTO DATA(event).
+      out->write( |{ event-event_date DATE = ISO }  { event-borrower_name }  { event-event }| ).
+    ENDLOOP.
+
   ENDMETHOD.
 ENDCLASS.
