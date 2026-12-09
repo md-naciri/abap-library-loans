@@ -20,6 +20,8 @@ authorization master ( global )
 
   field ( mandatory ) Title, Author, Copies;
 
+  validation validateIsbn on save { create; field Isbn; }
+
   field ( numbering : managed )
   BookUUID;
 
@@ -32,7 +34,8 @@ authorization master ( global )
   draft action Discard;
   draft action Edit;
   draft action Resume;
-  draft determine action Prepare;
+  //  draft determine action Prepare;
+  draft determine action Prepare { validation validateIsbn; }
 
   mapping for zlib_book_5459 corresponding extensible
     {
