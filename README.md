@@ -113,7 +113,25 @@ Supporting objects:
 
 ## Screenshots
 
-_Coming soon._
+**Books app** – available copies calculated live from open loans
+
+![Books app](docs/screenshots/books.png)
+
+**Loans app** – overdue status, days late and fine calculated on the fly
+
+![Loans app](docs/screenshots/loans.png)
+
+**Value help** – pick a book with search instead of typing an ID
+
+![Value help](docs/screenshots/value-help.png)
+
+**Validation** – a book cannot be lent when no copy is available
+
+![Validation](docs/screenshots/validation.png)
+
+**Activity app** – read-only log of borrowings and returns (CDS UNION)
+
+![Activity app](docs/screenshots/activity.png)
 
 ---
 
