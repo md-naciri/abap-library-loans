@@ -16,10 +16,19 @@ authorization master ( global )
   LocalCreatedAt,
   LocalLastChangedBy,
   LocalLastChangedAt,
-  LastChangedAt;
+  LastChangedAt,
+  Status;
 
   field ( mandatory ) BookUUID, BorrowerName, LoanDate;
-  field ( readonly ) Status;
+
+  determination setDefaults on modify { create; }
+
+  determination setStatusOnReturn on modify { field ReturnDate; }
+
+  side effects
+  {
+    field ReturnDate affects field Status;
+  }
 
   field ( numbering : managed )
   LoanUUID;
