@@ -72,7 +72,7 @@ CLASS zcl_lib_data_gen_5459 IMPLEMENTATION.
             borrower_name = 'Yassine Alaoui'
             loan_date     = lv_today - 20
             due_date      = lv_today - 6
-            status        = 'OVERDUE' )
+            status        = 'OPEN' )
           ( loan_uuid     = cl_system_uuid=>create_uuid_x16_static( )
             book_uuid     = lt_books[ isbn = '9780735211292' ]-book_uuid
             borrower_name = 'Salma Bennani'
